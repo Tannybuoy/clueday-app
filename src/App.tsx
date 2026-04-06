@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/react";
+import { Capacitor } from "@capacitor/core";
 import Landing from "./pages/Landing";
 import Game from "./pages/Game";
 import Results from "./pages/Results";
@@ -31,7 +32,7 @@ const App = () => (
           <Footer />
         </div>
       </BrowserRouter>
-      <Analytics />
+      {!Capacitor.isNativePlatform() && <Analytics />}
     </TooltipProvider>
   </QueryClientProvider>
 );
