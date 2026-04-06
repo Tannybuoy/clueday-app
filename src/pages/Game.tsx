@@ -8,6 +8,7 @@ import logo from "@/assets/logo.png";
 import SettingsDialog from "@/components/SettingsDialog";
 import { loadSettings, saveSettings, type GameSettings } from "@/lib/settings";
 import StatsDialog from "@/components/StatsDialog";
+import { updateStatusBarForTheme } from "@/lib/native";
 
 const MAX_GUESSES = 5;
 
@@ -89,6 +90,7 @@ const Game = () => {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", settings.darkTheme);
     document.documentElement.classList.toggle("high-contrast", settings.highContrast);
+    updateStatusBarForTheme(settings.darkTheme);
     return () => {
       document.documentElement.classList.remove("dark");
       document.documentElement.classList.remove("high-contrast");
